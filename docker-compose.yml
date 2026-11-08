@@ -1,0 +1,25 @@
+name: overlap-scheduling
+
+# Local Postgres for development and tests. Start with: docker compose up -d
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: overlap
+    ports:
+      # 5435 on the host so the kit can run next to another local Postgres.
+      - "5435:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Creates the separate overlap_test database used by unit and e2e tests.
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  db-data:

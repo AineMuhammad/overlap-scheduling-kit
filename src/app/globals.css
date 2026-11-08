@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Rebrand by changing these values: components only use them through
+ * the Tailwind theme below (bg-surface, text-muted, bg-primary, bg-heat-3, ...).
+ *
+ *   --primary    brand colour: buttons, links, focus rings, your painted availability
+ *   --accent     highlight colour: best times, the chosen final time
+ *   --heat-1..5  heatmap ramp from "a few people" to "everyone"
+ *
+ * Text/background pairs meet WCAG AA contrast in both themes.
+ */
+:root {
+  --background: #f6f4ef;
+  --surface: #fffefb;
+  --surface-muted: #f0ede5;
+  --border: #e4dfd3;
+  --border-strong: #cdc6b6;
+  --foreground: #1d1b16;
+  --muted: #5f594d;
+  --primary: #0d6e63;
+  --primary-hover: #095a51;
+  --primary-soft: #e0f1ec;
+  --on-primary: #ffffff;
+  --accent: #d9542b;
+  --accent-strong: #ae3d17;
+  --accent-soft: #fbe8de;
+  --heat-0: #f3f0e9;
+  --heat-1: #d9efe8;
+  --heat-2: #a9dccc;
+  --heat-3: #66bea6;
+  --heat-4: #25967e;
+  --heat-5: #0d6e63;
+  --on-heat: #ffffff;
+  --success: #136c4f;
+  --success-soft: #e3f4ec;
+  --warning: #8a5a00;
+  --warning-soft: #fcf1d9;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --radius: 1rem;
+  --shadow-card-value: 0 1px 2px rgb(29 27 22 / 0.04), 0 4px 16px -8px rgb(29 27 22 / 0.08);
+  --shadow-lift-value: 0 24px 48px -20px rgb(13 60 54 / 0.28), 0 2px 6px rgb(29 27 22 / 0.06);
+  --glow-primary: rgb(13 110 99 / 0.16);
+  --glow-accent: rgb(217 84 43 / 0.12);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d1211;
+    --surface: #141b19;
+    --surface-muted: #1a2321;
+    --border: #25302d;
+    --border-strong: #35433f;
+    --foreground: #edf2ef;
+    --muted: #a0aca7;
+    --primary: #5fd3ba;
+    --primary-hover: #86e0cc;
+    --primary-soft: #143630;
+    --on-primary: #05221d;
+    --accent: #ff8a62;
+    --accent-strong: #ffa585;
+    --accent-soft: #3b2117;
+    --heat-0: #18201e;
+    --heat-1: #173a33;
+    --heat-2: #1c5649;
+    --heat-3: #227c67;
+    --heat-4: #36a68b;
+    --heat-5: #5fd3ba;
+    --on-heat: #05221d;
+    --success: #4fd1a1;
+    --success-soft: #0f2c22;
+    --warning: #f5c451;
+    --warning-soft: #2c2310;
+    --danger: #ff7b6e;
+    --danger-soft: #361613;
+    --shadow-card-value: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-lift-value: 0 24px 48px -20px rgb(0 0 0 / 0.7);
+    --glow-primary: rgb(95 211 186 / 0.12);
+    --glow-accent: rgb(255 138 98 / 0.08);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-heat-0: var(--heat-0);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-heat-5: var(--heat-5);
+  --color-on-heat: var(--on-heat);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --radius-card: var(--radius);
+  --shadow-card: var(--shadow-card-value);
+  --shadow-lift: var(--shadow-lift-value);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Soft brand glow behind hero areas. */
+  .backdrop-glow {
+    background:
+      radial-gradient(40rem 22rem at 15% -10%, var(--glow-primary), transparent 70%),
+      radial-gradient(32rem 20rem at 95% 0%, var(--glow-accent), transparent 70%);
+  }
+
+  /* Diagonal hatching for grid cells that don't exist (e.g. a skipped DST hour). */
+  .cell-void {
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 5px,
+      color-mix(in oklab, var(--border) 70%, transparent) 5px 6px
+    );
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+}
